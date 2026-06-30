@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>决定助手</title>
+  <meta name="description" content="帮你做决定的小工具：挑数字、吉凶判断、挑颜色、自定义随机" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>决 定 助 手</h1>
+    </header>
+
+    <main class="content">
+      <!-- 1. 挑数字 -->
+      <section class="panel active" id="panel-number" data-panel="number">
+        <h2 class="panel-title">挑 数 字</h2>
+        <p class="panel-desc">设定范围，随机帮你选一个</p>
+        <div class="range">
+          <input type="number" class="range-input" id="num-min" value="0" inputmode="numeric" />
+          <span class="range-sep">至</span>
+          <input type="number" class="range-input" id="num-max" value="9" inputmode="numeric" />
+        </div>
+        <button class="action-btn" id="number-btn" type="button">随 机 一 个</button>
+        <div class="result-box" id="number-result"><span class="result-text">—</span></div>
+      </section>
+
+      <!-- 2. 吉凶判断 -->
+      <section class="panel" id="panel-luck" data-panel="luck">
+        <h2 class="panel-title">吉 凶 判 断</h2>
+        <p class="panel-desc">心中想着那件事，点击开始</p>
+        <button class="action-btn" id="luck-btn" type="button">开 始 判 断</button>
+        <div class="result-box luck-box" id="luck-result"><span class="result-text">点 击 按 钮 开 始</span></div>
+      </section>
+
+      <!-- 3. 挑颜色 -->
+      <section class="panel" id="panel-color" data-panel="color">
+        <h2 class="panel-title">挑 颜 色</h2>
+        <p class="panel-desc">红橙黄绿青蓝紫粉，随机一个</p>
+        <button class="action-btn" id="color-btn" type="button">随 机 一 个</button>
+        <div class="result-box color-box" id="color-result">
+          <span class="color-swatch" id="color-swatch"></span>
+          <span class="result-text" id="color-text">—</span>
+        </div>
+      </section>
+
+      <!-- 4. 自定义随机 -->
+      <section class="panel" id="panel-custom" data-panel="custom">
+        <h2 class="panel-title">自 定 义 随 机</h2>
+        <p class="panel-desc">每行写一个选项，帮你挑一个</p>
+        <textarea
+          class="custom-input"
+          id="custom-input"
+          rows="6"
+          placeholder="吃火锅&#10;吃烧烤&#10;吃日料&#10;自己做饭"
+        ></textarea>
+        <button class="action-btn" id="custom-btn" type="button">随 机 选 一 个</button>
+        <div class="result-box" id="custom-result"><span class="result-text">—</span></div>
+      </section>
+    </main>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="number" type="button">数字</button>
+      <button class="tab" data-tab="luck" type="button">吉凶</button>
+      <button class="tab" data-tab="color" type="button">颜色</button>
+      <button class="tab" data-tab="custom" type="button">自定义</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
